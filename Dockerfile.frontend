@@ -1,0 +1,27 @@
+# Frontend Dockerfile
+FROM node:20-alpine AS build
+
+# Set working directory
+WORKDIR /app
+
+# Install dependencies
+COPY frontend/package.json frontend/package-lock.json* ./
+RUN npm install
+
+# Copy source code
+COPY frontend/src ./src
+COPY frontend/public ./public
+COPY frontend/vite.config.ts ./vite.config.ts
+COPY frontend/tailwind.config.cjs ./
+COPY frontend/src/styles/tailwind.css ./src/assets/tailwind.css
+
+# Build the app
+RUN npm run build
+
+# Serve with nginx
+FROM nginx:alpine
+COPY --from=build /app/dist /usr/share/nginx/html
+COPY --from=build /app/dist/static /usr/share/nginx/html/static
+RUN chmod -R 755 /usr/share/nginx/html
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
