@@ -1,12 +1,17 @@
 # IntelliResolve AI
 
+
 Enterprise Customer Complaint Intelligence Platform
+
 
 ## Overview
 
+
 IntelliResolve AI is a comprehensive enterprise-grade platform for intelligent customer complaint management and analysis. The system leverages advanced NLP models, including BERT and DistilBERT for classification, sentiment analysis, and entity extraction. It provides real-time complaint processing, similarity search, and actionable insights through a modern web interface.
 
+
 ## Key Features
+
 
 ### Core AI Capabilities
 - **Multi-class Complaint Classification**: Categorize complaints using DistilBERT
@@ -15,6 +20,7 @@ IntelliResolve AI is a comprehensive enterprise-grade platform for intelligent c
 - **AI-Generated Summaries**: Generate concise complaint summaries
 - **Resolution Recommendations**: Suggest appropriate actions
 - **Customer Reply Generation**: Draft personalized responses
+
 
 ### Advanced Search & Retrieval
 - **Semantic Search**: Find similar complaints using embeddings
@@ -208,3 +214,5 @@ Key configuration options:
 
 | Variable | Description | Default |
 |## Project Structure
+
+```
